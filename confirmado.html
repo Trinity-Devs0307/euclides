@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confirmação - Gustavo Euclides</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Montserrat',sans-serif;
+  background: linear-gradient(135deg,#1e3a8a,#0ea5e9);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  text-align:center;
+  padding:20px;
+}
+h1{font-size:2.5rem;color:#0f172a;margin-bottom:20px; animation:fadeInDown 1s;}
+p{font-size:1.2rem;margin:10px 0; animation:fadeInUp 1s;}
+button{
+  margin-top:20px;
+  padding:12px 20px;
+  font-size:1rem;
+  background:#0f172a;
+  color:#0ea5e9;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+button:hover{background:#0ea5e9;color:white; transform:scale(1.05);}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-50px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+.check{font-size:4rem;color:#0f172a;margin-bottom:15px;animation:bounce 1s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+</style>
+</head>
+<body>
+<div class="check">✅</div>
+<h1>Agendamento Confirmado!</h1>
+<p id="mensagem"></p>
+<button onclick="window.location.href='../index.html'">Voltar ao Site</button>
+
+<script>
+const params=new URLSearchParams(window.location.search);
+const nome=params.get("nome");
+const telefone=params.get("telefone");
+const data=params.get("data");
+const hora=params.get("hora");
+
+document.getElementById("mensagem").textContent=`Olá ${nome}, seu horário foi confirmado para ${data} às ${hora}. Telefone: ${telefone}`;
+</script>
+</body>
+</html>
